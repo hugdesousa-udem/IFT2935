@@ -1,49 +1,34 @@
 # WebTV
 
-Application de bureau de partage de vidéos, réalisée en équipe dans le cadre du cours **IFT2935 – Bases de données** à l'Université de Montréal (hiver 2024).
+A video sharing desktop app built around a relational database. Members can sign up, browse and search videos, watch them and save favourite categories. Administrators can manage members and files.
 
-Le cœur du projet est la conception d'une base de données relationnelle complète (modèle, contraintes, déclencheurs et requêtes) sous **SQL Server**, exploitée par une interface graphique en **Python / Tkinter**.
+Team project for IFT2935 (Databases) at Université de Montréal, winter 2024.
 
 ![WebTV](src/images/WebTV.png)
 
-## Fonctionnalités
+## Database
 
-- Inscription et connexion des membres
-- Accueil avec catalogue de vidéos, recherche et filtres
-- Page de visionnement des vidéos
-- Profil membre et catégories favorites
-- Espace administrateur : consultation des membres et des fichiers
+The SQL Server schema covers administrators, members, themes, video files and keywords, along with search and viewing history.
 
-## Base de données
+- `db/LDD_LMD.sql`: schema and seed data
+- `db/T- SQL.sql`: triggers
+- `db/requete.sql`: queries
 
-Le schéma (`db/LDD_LMD.sql`) modélise les administrateurs, membres, thèmes, fichiers vidéo et mots-clés, ainsi que l'historique des recherches et des visionnements.
+## Stack
 
-| Fichier | Contenu |
-|---|---|
-| `db/LDD_LMD.sql` | Création du schéma (LDD) et données de départ (LMD) |
-| `db/T- SQL.sql` | Déclencheurs et logique T-SQL |
-| `db/requete.sql` | Requêtes d'interrogation |
+Python, Tkinter, Pillow, Microsoft SQL Server, pyodbc.
 
-## Technologies
+## Running locally
 
-- Python 3.12, Tkinter, Pillow
-- Microsoft SQL Server (T-SQL), pyodbc et ODBC Driver 18
-
-## Lancer le projet
-
-1. Démarrer une instance SQL Server et exécuter les scripts du dossier `db/` dans l'ordre ci-dessus.
-2. Ajuster les paramètres de connexion dans `src/connectBDD.py`.
-3. Installer les dépendances et lancer l'application :
+1. Start a SQL Server instance and run the scripts in `db/`.
+2. Update the connection settings in `src/connectBDD.py`.
+3. Install the dependencies and start the app:
 
 ```bash
-git clone https://github.com/hugdesousa/IFT2935.git
-cd IFT2935
-python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python src/main.py
 ```
 
-## Équipe
+## Team
 
-- Hugo de Sousa ([@hugdesousa](https://github.com/hugdesousa))
-- [@peterhadddad](https://github.com/peterhadddad)
+Hugo de Sousa ([@hugdesousa](https://github.com/hugdesousa)) and [@peterhadddad](https://github.com/peterhadddad).
