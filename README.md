@@ -1,29 +1,49 @@
-# Web TV - Plateforme de Streaming Vidéo
+# WebTV
 
-## Description
+Application de bureau de partage de vidéos, réalisée en équipe dans le cadre du cours **IFT2935 – Bases de données** à l'Université de Montréal (hiver 2024).
 
-Web TV est une plateforme de streaming vidéo inspirée de YouTube, permettant aux utilisateurs de regarder, uploader et gérer des vidéos en ligne. Ce projet comprend la gestion complète des bases de données pour stocker les informations des vidéos, des utilisateurs et des commentaires, ainsi qu’une interface utilisateur développée en Python.
+Le cœur du projet est la conception d'une base de données relationnelle complète (modèle, contraintes, déclencheurs et requêtes) sous **SQL Server**, exploitée par une interface graphique en **Python / Tkinter**.
 
-## Fonctionnalités principales
+![WebTV](src/images/WebTV.png)
 
-- Upload et lecture de vidéos en streaming
-- Gestion des utilisateurs (inscription, authentification)
-- Système de commentaires et de likes
-- Recherche et filtrage des vidéos
-- Interface graphique intuitive développée en Python
-- Stockage et gestion des données via une base de données relationnelle
+## Fonctionnalités
 
-## Technologies utilisées
+- Inscription et connexion des membres
+- Accueil avec catalogue de vidéos, recherche et filtres
+- Page de visionnement des vidéos
+- Profil membre et catégories favorites
+- Espace administrateur : consultation des membres et des fichiers
 
-- Python (interface graphique et backend)
-- Base de données relationnelle (PostgreSQL / MySQL / SQLite selon implémentation)
-- SQL pour la gestion des données
-- Librairies Python pour l’interface (ex : Tkinter, PyQt ou Flask pour web)
-- Outils de gestion et manipulation des vidéos
+## Base de données
 
-## Installation
+Le schéma (`db/LDD_LMD.sql`) modélise les administrateurs, membres, thèmes, fichiers vidéo et mots-clés, ainsi que l'historique des recherches et des visionnements.
 
-1. Cloner le dépôt :
-   ```bash
-   git clone https://github.com/ton-utilisateur/web-tv.git
-   cd web-tv
+| Fichier | Contenu |
+|---|---|
+| `db/LDD_LMD.sql` | Création du schéma (LDD) et données de départ (LMD) |
+| `db/T- SQL.sql` | Déclencheurs et logique T-SQL |
+| `db/requete.sql` | Requêtes d'interrogation |
+
+## Technologies
+
+- Python 3.12, Tkinter, Pillow
+- Microsoft SQL Server (T-SQL), pyodbc et ODBC Driver 18
+
+## Lancer le projet
+
+1. Démarrer une instance SQL Server et exécuter les scripts du dossier `db/` dans l'ordre ci-dessus.
+2. Ajuster les paramètres de connexion dans `src/connectBDD.py`.
+3. Installer les dépendances et lancer l'application :
+
+```bash
+git clone https://github.com/hugdesousa/webtv.git
+cd webtv
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python src/main.py
+```
+
+## Équipe
+
+- Hugo de Sousa ([@hugdesousa](https://github.com/hugdesousa))
+- [@peterhadddad](https://github.com/peterhadddad)
