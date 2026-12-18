@@ -36,8 +36,8 @@ Le schéma (`db/LDD_LMD.sql`) modélise les administrateurs, membres, thèmes, f
 3. Installer les dépendances et lancer l'application :
 
 ```bash
-git clone https://github.com/hugdesousa/webtv.git
-cd webtv
+git clone https://github.com/hugdesousa/IFT2935.git
+cd IFT2935
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python src/main.py
